@@ -1,0 +1,27 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/f1betting}
+    username: ${DB_USERNAME:f1user}
+    password: ${DB_PASSWORD:f1pass}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+f1betting:
+  provider:
+    base-url: ${PROVIDER_BASE_URL:https://api.openf1.org/v1}
+
+logging:
+  level:
+    com.f1betting: DEBUG
+    root: INFO
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+    operations-sorter: alpha
